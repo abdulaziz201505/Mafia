@@ -1,0 +1,1617 @@
+z<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>True Mafia (3D)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #08080e;
+            --bg2: #0d0d18;
+            --card: #131325;
+            --card2: #1a1a34;
+            --border: #242444;
+            --accent: #a035ff;
+            --accent2: #7b1ab0;
+            --glow: rgba(160, 53, 255, .2);
+            --gold: #ffd700;
+            --gold-d: rgba(255, 215, 0, .1);
+            --red: #ff4757;
+            --green: #00e676;
+            --blue: #00b0ff;
+            --orange: #ff9100;
+            --text: #eaeaf4;
+            --text2: #8585a8;
+            --text3: #4a4a68;
+            --nh: 60px;
+            --hh: 50px
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            height: 100dvh;
+            width: 100vw
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -30%;
+            left: -20%;
+            width: 90vw;
+            height: 90vw;
+            background: radial-gradient(circle, rgba(160, 53, 255, .04), transparent 60%);
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .hdr {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--hh);
+            background: rgba(8, 8, 14, .95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            z-index: 100
+        }
+
+        .hdr-l {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .hdr-title {
+            font-family: 'Russo One', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #ca8aff, #a035ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .admin-btn {
+            background: none;
+            border: none;
+            color: var(--text3);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px 6px;
+            transition: .2s;
+            border-radius: 6px
+        }
+
+        .admin-btn:active {
+            color: var(--accent);
+            background: rgba(160, 53, 255, .1)
+        }
+
+        .hdr-r {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .s-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 16px
+        }
+
+        .s-on {
+            background: rgba(0, 230, 118, .1);
+            color: var(--green)
+        }
+
+        .s-off {
+            background: rgba(255, 71, 87, .1);
+            color: var(--red)
+        }
+
+        .sd {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: pd 2s infinite
+        }
+
+        .s-on .sd {
+            background: var(--green)
+        }
+
+        .s-off .sd {
+            background: var(--red);
+            animation: none
+        }
+
+        @keyframes pd {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .bal {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            background: var(--gold-d);
+            padding: 3px 9px;
+            border-radius: 16px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--gold);
+            border: 1px solid rgba(255, 215, 0, .1)
+        }
+
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nh);
+            background: rgba(8, 8, 14, .96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom)
+        }
+
+        .nav-i {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: .15s;
+            position: relative
+        }
+
+        .nav-i i {
+            font-size: 19px;
+            color: var(--text3);
+            transition: .2s
+        }
+
+        .nav-i span {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text3);
+            transition: .2s;
+            letter-spacing: .4px
+        }
+
+        .nav-i.on i {
+            color: var(--accent)
+        }
+
+        .nav-i.on span {
+            color: var(--accent)
+        }
+
+        .nav-i.on::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 2.5px;
+            background: var(--accent);
+            border-radius: 2px
+        }
+
+        .pg {
+            position: fixed;
+            top: var(--hh);
+            bottom: var(--nh);
+            left: 0;
+            right: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .25s, transform .25s;
+            scrollbar-width: none
+        }
+
+        .pg::-webkit-scrollbar {
+            display: none
+        }
+
+        .pg.on {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .pi {
+            padding: 14px;
+            padding-bottom: 20px;
+            min-height: 100%
+        }
+
+        /* MODAL */
+        .mo {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center
+        }
+
+        .mo.sh {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .mc {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 500px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 20px 18px 34px;
+            transform: translateY(100%);
+            transition: .35s cubic-bezier(.22, 1, .36, 1);
+            scrollbar-width: none;
+            position: relative
+        }
+
+        .mo.sh .mc {
+            transform: translateY(0)
+        }
+
+        .mh {
+            width: 32px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            margin: 0 auto 18px
+        }
+
+        .mt {
+            font-family: 'Russo One', sans-serif;
+            font-size: 17px;
+            text-align: center;
+            margin-bottom: 18px
+        }
+
+        .mx {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: none;
+            border: none;
+            color: var(--text3);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px
+        }
+
+        /* FORM */
+        .fg {
+            margin-bottom: 16px
+        }
+
+        .fl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text2);
+            margin-bottom: 7px;
+            display: block;
+            letter-spacing: .5px
+        }
+
+        .fi {
+            width: 100%;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 11px;
+            padding: 11px 13px;
+            color: var(--text);
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: .2s
+        }
+
+        .fi:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--glow)
+        }
+
+        .fi::placeholder {
+            color: var(--text3)
+        }
+
+        .ta {
+            width: 100%;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 11px;
+            padding: 11px 13px;
+            color: var(--text);
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            resize: none;
+            min-height: 70px;
+            transition: .2s
+        }
+
+        .ta:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--glow)
+        }
+
+        .ta::placeholder {
+            color: var(--text3)
+        }
+
+        /* TUGMALAR */
+        .btn {
+            border: none;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .15s;
+            padding: 11px 20px;
+            font-family: inherit;
+            letter-spacing: .3px
+        }
+
+        .btn:active {
+            transform: scale(.96);
+            filter: brightness(.85)
+        }
+
+        .btn-p {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            width: 100%
+        }
+
+        .btn-g {
+            background: linear-gradient(135deg, var(--gold), #f57f17);
+            color: #000;
+            width: 100%
+        }
+
+        .btn-d {
+            background: rgba(255, 71, 87, .12);
+            color: var(--red);
+            border: 1px solid rgba(255, 71, 87, .2);
+            width: 100%
+        }
+
+        .btn-o {
+            background: var(--card);
+            color: var(--text2);
+            border: 1px solid var(--border);
+            width: 100%
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 11px;
+            border-radius: 9px
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            top: calc(var(--hh) + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-110%);
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 300;
+            transition: .35s cubic-bezier(.22, 1, .36, 1);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            box-shadow: 0 6px 28px rgba(0, 0, 0, .5)
+        }
+
+        .toast.sh {
+            transform: translateX(-50%) translateY(0)
+        }
+
+        .toast i {
+            font-size: 13px
+        }
+
+        .toast.ok i {
+            color: var(--green)
+        }
+
+        .toast.er i {
+            color: var(--red)
+        }
+
+        .toast.inf i {
+            color: var(--accent)
+        }
+
+        /* MAfiya o'yin */
+        .game-wrap {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            gap: 10px
+        }
+
+        .game-phase {
+            text-align: center;
+            padding: 14px;
+            background: linear-gradient(135deg, rgba(160, 53, 255, .08), rgba(120, 0, 200, .03));
+            border: 1px solid rgba(160, 53, 255, .15);
+            border-radius: 14px
+        }
+
+        .game-phase h2 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 18px;
+            margin-bottom: 3px
+        }
+
+        .game-phase p {
+            font-size: 11px;
+            color: var(--text2)
+        }
+
+        .game-phase.night {
+            background: linear-gradient(135deg, rgba(30, 30, 80, .5), rgba(10, 10, 30, .5));
+            border-color: rgba(100, 100, 200, .15)
+        }
+
+        .game-phase.night h2 {
+            color: #8888cc
+        }
+
+        .game-phase.day {
+            background: linear-gradient(135deg, rgba(255, 200, 50, .06), rgba(255, 150, 0, .03));
+            border-color: rgba(255, 200, 50, .12)
+        }
+
+        .game-phase.day h2 {
+            color: var(--gold)
+        }
+
+        .game-phase.vote {
+            background: linear-gradient(135deg, rgba(255, 71, 87, .08), rgba(200, 0, 50, .03));
+            border-color: rgba(255, 71, 87, .12)
+        }
+
+        .game-phase.vote h2 {
+            color: var(--red)
+        }
+
+        .role-reveal {
+            text-align: center;
+            padding: 20px;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 10px
+        }
+
+        .role-icon {
+            font-size: 42px;
+            margin-bottom: 10px
+        }
+
+        .role-name {
+            font-family: 'Russo One', sans-serif;
+            font-size: 22px;
+            margin-bottom: 6px
+        }
+
+        .role-desc {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.5
+        }
+
+        .players-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            overflow-y: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px
+        }
+
+        .players-grid::-webkit-scrollbar {
+            display: none
+        }
+
+        .p-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 12px;
+            transition: .15s;
+            cursor: default
+        }
+
+        .p-card.dead {
+            opacity: .35;
+            text-decoration: line-through
+        }
+
+        .p-card.selectable {
+            cursor: pointer;
+            border-color: var(--border)
+        }
+
+        .p-card.selectable:active {
+            background: var(--card2);
+            border-color: var(--accent)
+        }
+
+        .p-card.voted {
+            border-color: var(--red);
+            background: rgba(255, 71, 87, .06)
+        }
+
+        .p-card .av {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0
+        }
+
+        .p-card .av.mafia {
+            background: rgba(255, 71, 87, .15);
+            color: var(--red)
+        }
+
+        .p-card .av.citizen {
+            background: rgba(0, 176, 255, .1);
+            color: var(--blue)
+        }
+
+        .p-card .av.don {
+            background: rgba(255, 215, 0, .12);
+            color: var(--gold)
+        }
+
+        .p-card .av.comissar {
+            background: rgba(0, 230, 118, .1);
+            color: var(--green)
+        }
+
+        .p-card .av.unknown {
+            background: var(--card2);
+            color: var(--text2)
+        }
+
+        .p-card .inf {
+            flex: 1;
+            min-width: 0
+        }
+
+        .p-card .nm {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .p-card .rl {
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .p-card .st {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px
+        }
+
+        .p-card .st.alive {
+            background: rgba(0, 230, 118, .1);
+            color: var(--green)
+        }
+
+        .p-card .st.dead-st {
+            background: rgba(255, 71, 87, .1);
+            color: var(--red)
+        }
+
+        .game-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 6px
+        }
+
+        .game-log {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 12px;
+            max-height: 100px;
+            overflow-y: auto;
+            scrollbar-width: none;
+            font-size: 11px;
+            color: var(--text2);
+            line-height: 1.6
+        }
+
+        .game-log::-webkit-scrollbar {
+            display: none
+        }
+
+        .game-log .log-m {
+            color: var(--red)
+        }
+
+        .game-log .log-c {
+            color: var(--green)
+        }
+
+        .game-log .log-d {
+            color: var(--orange)
+        }
+
+        .game-log .log-v {
+            color: #aa88ff
+        }
+
+        /* DO'KON */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .s-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 10px;
+            text-align: center;
+            transition: .15s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .s-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0;
+            transition: .2s
+        }
+
+        .s-card:active {
+            transform: scale(.96)
+        }
+
+        .s-card.sp::before {
+            opacity: 1;
+            background: linear-gradient(90deg, var(--gold), #ff8f00)
+        }
+
+        .s-ic {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px
+        }
+
+        .s-ic.xp {
+            background: rgba(0, 230, 118, .1);
+            color: var(--green)
+        }
+
+        .s-ic.an {
+            background: rgba(160, 53, 255, .1);
+            color: var(--accent)
+        }
+
+        .s-ic.sv {
+            background: rgba(255, 215, 0, .1);
+            color: var(--gold)
+        }
+
+        .s-ic.dn {
+            background: rgba(255, 71, 87, .1);
+            color: var(--red)
+        }
+
+        .s-ic.sk {
+            background: rgba(255, 145, 0, .1);
+            color: var(--orange)
+        }
+
+        .s-ic.dt {
+            background: rgba(0, 176, 255, .1);
+            color: var(--blue)
+        }
+
+        .s-nm {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            line-height: 1.3
+        }
+
+        .s-ds {
+            font-size: 9px;
+            color: var(--text3);
+            margin-bottom: 10px;
+            line-height: 1.3
+        }
+
+        .s-pr {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 8px
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 7px;
+            border-radius: 9px;
+            border: none;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .15s
+        }
+
+        .btn-buy:active {
+            transform: scale(.94)
+        }
+
+        .btn-buy.n {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff
+        }
+
+        .btn-buy.sp2 {
+            background: linear-gradient(135deg, var(--gold), #f57f17);
+            color: #000
+        }
+
+        .sp-banner {
+            background: linear-gradient(135deg, rgba(255, 215, 0, .06), rgba(255, 140, 0, .03));
+            border: 1px solid rgba(255, 215, 0, .15);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: .15s
+        }
+
+        .sp-banner:active {
+            transform: scale(.98)
+        }
+
+        .sp-banner i.fa-crown {
+            font-size: 24px;
+            color: var(--gold)
+        }
+
+        .sp-banner h3 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 2px
+        }
+
+        .sp-banner p {
+            font-size: 10px;
+            color: var(--text2)
+        }
+
+        /* ADMIN */
+        .ad-stat {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px
+        }
+
+        .ad-st {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px;
+            text-align: center
+        }
+
+        .ad-st .v {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent)
+        }
+
+        .ad-st .l {
+            font-size: 9px;
+            color: var(--text3);
+            margin-top: 2px;
+            letter-spacing: .5px
+        }
+
+        .ad-order {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px;
+            margin-bottom: 8px
+        }
+
+        .ad-order .od-h {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px
+        }
+
+        .ad-order .od-id {
+            font-size: 10px;
+            color: var(--text3)
+        }
+
+        .ad-order .od-name {
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .ad-order .od-item {
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 4px
+        }
+
+        .ad-order .od-acts {
+            display: flex;
+            gap: 6px
+        }
+
+        /* ANIM */
+        @keyframes fiu {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .ani {
+            animation: fiu .35s ease both
+        }
+
+        .d1 {
+            animation-delay: .04s
+        }
+
+        .d2 {
+            animation-delay: .08s
+        }
+
+        .d3 {
+            animation-delay: .12s
+        }
+
+        .d4 {
+            animation-delay: .16s
+        }
+
+        .d5 {
+            animation-delay: .2s
+        }
+
+        .d6 {
+            animation-delay: .24s
+        }
+
+        .ptc {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden
+        }
+
+        .pt {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: .25;
+            animation: fp linear infinite
+        }
+
+        @keyframes fp {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 0
+            }
+
+            10% {
+                opacity: .25
+            }
+
+            90% {
+                opacity: .25
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(0);
+                opacity: 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .pt,
+            .sd {
+                animation: none !important
+            }
+
+            .ani {
+                animation: none !important;
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ptc" id="ptc"></div>
+
+    <!-- HEADER -->
+    <header class="hdr">
+        <div class="hdr-l">
+            <button class="admin-btn" onclick="openMo('adminLogin')" aria-label="Admin"><i
+                    class="fas fa-shield-halved"></i></button>
+            <div class="hdr-title">TRUE MAFIA (3D)</div>
+        </div>
+        <div class="hdr-r">
+            <div class="s-badge s-on" id="sBadge"><span class="sd"></span><span id="sTxt">ONLINE</span></div>
+            <div class="bal"><i class="fas fa-coins" style="font-size:10px"></i><span id="balV">500</span> UZS</div>
+        </div>
+    </header>
+
+    <!-- MAfiya sahifa -->
+    <div class="pg on" id="pgMafia">
+        <div class="pi" id="mafiaC"></div>
+    </div>
+    <!-- Do'kon sahifa -->
+    <div class="pg" id="pgShop">
+        <div class="pi" id="shopC"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-i on" onclick="goPage('mafia',this)"><i class="fas fa-skull-crossbones"></i><span>MAFIA</span>
+        </div>
+        <div class="nav-i" onclick="goPage('shop',this)"><i class="fas fa-store"></i><span>DO'KON</span></div>
+    </nav>
+
+    <!-- MODAL: Admin login -->
+    <div class="mo" id="adminLogin">
+        <div class="mc">
+            <div class="mh"></div><button class="mx" onclick="clMo('adminLogin')"><i class="fas fa-times"></i></button>
+            <h2 class="mt">Admin Panel</h2>
+            <div class="fg"><label class="fl">PAROL</label><input class="fi" type="password" id="adPass"
+                    placeholder="Admin parol..." maxlength="30"></div>
+            <button class="btn btn-p" onclick="adLogin()">Kirish</button>
+        </div>
+    </div>
+
+    <!-- MODAL: Admin panel -->
+    <div class="mo" id="adminPanel">
+        <div class="mc">
+            <div class="mh"></div><button class="mx" onclick="clMo('adminPanel')"><i class="fas fa-times"></i></button>
+            <h2 class="mt">Admin Panel</h2>
+            <div id="adContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: Tashlash -->
+    <div class="mo" id="sendMo">
+        <div class="mc">
+            <div class="mh"></div><button class="mx" onclick="clMo('sendMo')"><i class="fas fa-times"></i></button>
+            <h2 class="mt">Buyurtma tashlash</h2>
+            <div id="sendContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: Contact -->
+    <div class="mo" id="contactMo">
+        <div class="mc" style="text-align:center;padding:28px 20px 36px">
+            <div class="mh"></div>
+            <div
+                style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#e040fb);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 6px 28px var(--glow)">
+                <i class="fab fa-telegram"></i></div>
+            <h2 class="mt">Maxsus do'kon</h2>
+            <p style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:6px">Ushbu mahsulotni sotib olish
+                uchun Telegram orqali bog'laning:</p>
+            <div onclick="cpUser()"
+                style="display:inline-block;background:var(--card);border:1.5px solid var(--accent);border-radius:10px;padding:9px 18px;font-size:15px;font-weight:800;color:var(--accent);margin:10px 0 16px;cursor:pointer">
+                @Laziz_2015_67</div>
+            <p style="font-size:10px;color:var(--text3);margin-bottom:14px">Ustiga bosing — nusxalanadi</p>
+            <div style="display:flex;gap:8px;justify-content:center">
+                <button class="btn btn-p btn-sm" onclick="openTG()" style="width:auto"><i class="fab fa-telegram"></i>
+                    Yozish</button>
+                <button class="btn btn-o btn-sm" onclick="clMo('contactMo')" style="width:auto">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"><i class="fas fa-info-circle"></i><span id="toastT"></span></div>
+
+    <script>
+        /* ========== MA'LUMOTLAR ========== */
+        const BT = '8725162746:AAEOrf4l_NvMZa9G2jlKiqCv0dbUe-dGgFc';
+        const CU = '@Laziz_2015_67';
+        const AD_PASS = 'laziz123';
+
+        /* Telegram foydalanuvchi ma'lumotlari */
+        let myUser = { id: '', name: 'O\'yinch', username: 'o\'yinch' };
+        try { if (window.Telegram && window.Telegram.WebApp) { const t = window.Telegram.WebApp; t.ready(); t.expand(); if (t.initDataUnsafe && t.initDataUnsafe.user) { const u = t.initDataUnsafe.user; myUser.id = String(u.id || ''); myUser.name = (u.first_name || 'O\'yinch') + (u.last_name ? ' ' + u.last_name : ''); myUser.username = u.username ? '@' + u.username : 'o\'yinch'; } } } catch (e) { }
+
+        /* Buyurtmalar (admin ko'radi) */
+        let orders = [];
+        try { orders = JSON.parse(localStorage.getItem('mafia_orders') || '[]'); } catch (e) { orders = []; }
+        function saveOrders() { localStorage.setItem('mafia_orders', JSON.stringify(orders)); }
+
+        /* ========== MAfiya O'YIN MEXANIKASI ========== */
+        /* Rollar: mafia, don, comissar, citizen */
+        const ROLE_INFO = {
+            mafia: {
+                name: 'Mafiya', icon: 'fa-skull', color: 'var(--red)', bg: 'rgba(255,71,87,.15)',
+                desc: 'Siz mafiya a\'zosiz! Kunduzi yashiring, kechasi fuqarolardan birini o\'ldiring. Don bilan hamkorlik qiling.'
+            },
+            don: {
+                name: 'Don', icon: 'fa-crown', color: 'var(--gold)', bg: 'rgba(255,215,0,.12)',
+                desc: 'Siz Mafiya Doni! Kechasi komissorni topishga harakat qiling. Kunduzgi ovozda ta\'siringiz katta.'
+            },
+            comissar: {
+                name: 'Komissar', icon: 'fa-user-shield', color: 'var(--green)', bg: 'rgba(0,230,118,.1)',
+                desc: 'Siz Komissar! Kechasi bir kishini tekshiring — mafiya yoki fuqaro ekanligini bilib olasiz. Shaharni himoya qiling!'
+            },
+            citizen: {
+                name: 'Fuqaro', icon: 'fa-user', color: 'var(--blue)', bg: 'rgba(0,176,255,.1)',
+                desc: 'Siz oddiy fuqaro! Kechasi hech nima qila olmaysiz. Kunduzi ovoz berib mafiyani topishga yordam bering.'
+            }
+        };
+
+        /* O'yin holati */
+        let G = {
+            phase: 'lobby', // lobby, role_reveal, night, day, vote, result
+            players: [],
+            myIndex: 0,
+            round: 0,
+            nightKill: -1,
+            checkResult: '',
+            votes: {},
+            selectedTarget: -1,
+            log: [],
+            winner: '',
+            timer: null
+        };
+
+        /* AI ismlar */
+        const AI_NAMES = ['Berdimurat', 'Azizbek', 'NoName', 'Dilshod', 'Jasur', 'Murod', 'Shaxzod', 'Kamola', 'Nodira', 'Rustam', 'Gulnora', 'Sardor', 'Malika', 'Botir', 'Zulfiya', 'Farrux'];
+
+        /* O'yinni boshlash */
+        function startGame() {
+            const count = 6 + Math.floor(Math.random() * 3); // 6-8 o'yinchi
+            G.players = [];
+            G.log = []; G.round = 0; G.winner = ''; G.myIndex = 0;
+            /* Men */
+            G.players.push({ name: myUser.name, role: '', alive: true, isMe: true, votes: 0 });
+            /* AI */
+            const shuffled = [...AI_NAMES].sort(() => Math.random() - .5);
+            for (let i = 0; i < count - 1; i++) G.players.push({ name: shuffled[i % shuffled.length], role: '', alive: true, isMe: false, votes: 0 });
+            /* Rollarni taqsimlash */
+            const roles = [];
+            roles.push('mafia', 'mafia', 'don', 'comissar');
+            while (roles.length < count) roles.push('citizen');
+            roles.sort(() => Math.random() - .5);
+            G.players.forEach((p, i) => p.role = roles[i]);
+            /* Rol ochilishi */
+            G.phase = 'role_reveal';
+            addLog('O\'yin boshlandi! ' + count + ' ta o\'yinch.', 'log-c');
+            renderMafia();
+        }
+
+        /* Rollarni ko'rsatish */
+        function showRoles() {
+            G.phase = 'night';
+            G.round = 1;
+            startNight();
+        }
+
+        /* TUN FAZASI */
+        function startNight() {
+            G.selectedTarget = -1; G.nightKill = -1; G.checkResult = '';
+            const me = G.players[G.myIndex];
+            if (!me.alive) { addLog('Siz o\'ldsiz, kuzatishdasiz.', 'log-d'); renderMafia(); return; }
+            addLog('--- Tun ' + G.round + ' ---', 'log-d');
+            /* AI mafiya o'limga tanlaydi */
+            const mafiaTargets = G.players.map((p, i) => ({ i, alive: p.alive, role: p.role })).filter(t => t.alive && t.role !== 'mafia' && t.role !== 'don');
+            if (mafiaTargets.length > 0) {
+                const mt = mafiaTargets[Math.floor(Math.random() * mafiaTargets.length)];
+                G.nightKill = mt.i;
+            }
+            /* AI komissar tekshiradi */
+            const comIdx = G.players.findIndex(p => p.role === 'comissar' && !p.isMe && p.alive);
+            if (comIdx >= 0) {
+                const cTargets = G.players.map((p, i) => ({ i, alive: p.alive, role: p.role })).filter(t => t.alive && t.i !== comIdx);
+                if (cTargets.length > 0) { const ct = cTargets[Math.floor(Math.random() * cTargets.length)];/* AI biladi ammo ko'rsatmaymiz */ }
+            }
+            renderMafia();
+            /* Agar fuqaro bo'lsa — 3 sekund kutib kunduzga o'tadi */
+            if (me.role === 'citizen') {
+                G.timer = setTimeout(() => startDay(), 3000);
+            }
+        }
+
+        /* Mafiya tanlash */
+        function mafiaKill(idx) {
+            if (idx === G.myIndex) return;
+            const t = G.players[idx];
+            if (!t.alive) return;
+            G.nightKill = idx;
+            G.selectedTarget = idx;
+            addLog('Siz ' + t.name + ' ni tanladingiz.', 'log-m');
+            /* 1.5 sekunddan so'ng kunduz */
+            G.timer = setTimeout(() => startDay(), 1500);
+            renderMafia();
+        }
+
+        /* Don tekshirish */
+        function donCheck(idx) {
+            if (idx === G.myIndex) return;
+            const t = G.players[idx];
+            if (!t.alive) return;
+            G.checkResult = t.role === 'comissar' ? 'KOMISSAR' : 'FUQARO';
+            G.selectedTarget = idx;
+            addLog(t.name + ' — ' + G.checkResult, 'log-d');
+            G.timer = setTimeout(() => startDay(), 2000);
+            renderMafia();
+        }
+
+        /* Komissar tekshirish */
+        function commissarCheck(idx) {
+            if (idx === G.myIndex) return;
+            const t = G.players[idx];
+            if (!t.alive) return;
+            const isM = t.role === 'mafia' || t.role === 'don';
+            G.checkResult = isM ? 'MAFIYA!' : 'FUQARO';
+            G.selectedTarget = idx;
+            addLog(t.name + ' — ' + G.checkResult, (isM ? 'log-m' : 'log-c'));
+            G.timer = setTimeout(() => startDay(), 2000);
+            renderMafia();
+        }
+
+        /* KUNDUZ FAZASI */
+        function startDay() {
+            if (G.timer) { clearTimeout(G.timer); G.timer = null; }
+            G.selectedTarget = -1; G.checkResult = '';
+            /* O'ldirish */
+            if (G.nightKill >= 0 && G.players[G.nightKill]) {
+                G.players[G.nightKill].alive = false;
+                addLog(G.players[G.nightKill].name + ' tunda o\'ldirildi!', 'log-m');
+            }
+            /* G'alaba tekshirish */
+            const w = checkWin();
+            if (w) { G.phase = 'result'; G.winner = w; addLog('O\'yin tugadi! ' + w + ' g\'alaba qozondi!', w === 'Mafiya' ? 'log-m' : 'log-c'); renderMafia(); return; }
+            G.phase = 'day';
+            renderMafia();
+            /* 3 sekunddan keyin ovoz berish */
+            G.timer = setTimeout(() => startVote(), 3000);
+        }
+
+        /* OVOZ BERISH */
+        function startVote() {
+            if (G.timer) { clearTimeout(G.timer); G.timer = null; }
+            G.phase = 'vote'; G.selectedTarget = -1; G.votes = {};
+            G.players.forEach((p, i) => { if (p.alive) G.votes[i] = 0; });
+            addLog('--- Ovoz berish ---', 'log-v');
+            /* AI ovoz beradi */
+            const alive = G.players.map((p, i) => ({ i, p })).filter(x => x.p.alive);
+            alive.forEach(({ i, p }) => {
+                if (p.isMe) return;
+                const targets = alive.filter(x => x.i !== i);
+                if (targets.length > 0) {
+                    const ti = targets[Math.floor(Math.random() * targets.length)].i;
+                    G.votes[ti] = (G.votes[ti] || 0) + 1;
+                }
+            });
+            renderMafia();
+            /* Agar o'lik bo'lsa auto-skip */
+            const me = G.players[G.myIndex];
+            if (!me.alive) { G.timer = setTimeout(() => finishVote(), 2000); }
+        }
+
+        /* Ovoz berish */
+        function castVote(idx) {
+            if (idx === G.myIndex) return;
+            const t = G.players[idx];
+            if (!t.alive) return;
+            G.votes[idx] = (G.votes[idx] || 0) + 1;
+            G.selectedTarget = idx;
+            addLog(myUser.name + ' ' + t.name + ' ga ovoz berdi.', 'log-v');
+            G.timer = setTimeout(() => finishVote(), 1000);
+            renderMafia();
+        }
+
+        /* Ovoz natijasi */
+        function finishVote() {
+            if (G.timer) { clearTimeout(G.timer); G.timer = null; }
+            G.selectedTarget = -1;
+            /* Eng ko'p ovoz olgan */
+            let maxV = 0, maxI = -1, tie = false;
+            Object.entries(G.votes).forEach(([i, v]) => { if (v > maxV) { maxV = v; maxI = parseInt(i); tie = false; } else if (v === maxV && v > 0) tie = true; });
+            if (maxI >= 0 && !tie) {
+                G.players[maxI].alive = false;
+                const killed = G.players[maxI];
+                addLog(killed.name + ' (' + ROLE_INFO[killed.role].name + ') ovoz bilan yo\'q qilindi!', 'log-v');
+            } else {
+                addLog('Ovozlar teng — hech kim yo\'q qilinmadi.', 'log-d');
+            }
+            const w = checkWin();
+            if (w) { G.phase = 'result'; G.winner = w; addLog('O\'yin tugadi! ' + w + ' g\'alaba qozondi!', w === 'Mafiya' ? 'log-m' : 'log-c'); renderMafia(); return; }
+            G.round++;
+            startNight();
+        }
+
+        /* G'alaba tekshirish */
+        function checkWin() {
+            const alive = G.players.filter(p => p.alive);
+            const mCount = alive.filter(p => p.role === 'mafia' || p.role === 'don').length;
+            const cCount = alive.filter(p => p.role !== 'mafia' && p.role !== 'don').length;
+            if (mCount === 0) return 'Fuqarolar';
+            if (mCount >= cCount) return 'Mafiya';
+            return null;
+        }
+
+        function addLog(t, cls) { G.log.push({ t, cls }); if (G.log.length > 30) G.log.shift(); }
+
+        /* ========== MAfiya RENDER ========== */
+        function renderMafia() {
+            const c = document.getElementById('mafiaC');
+            const me = G.players[G.myIndex];
+            const myRole = me ? me.role : 'citizen';
+            const ri = ROLE_INFO[myRole] || ROLE_INFO.citizen;
+
+            let h = '<div class="game-wrap">';
+
+            /* Fazalar */
+            if (G.phase === 'lobby') {
+                h += `<div class="game-phase ani"><h2 style="color:var(--accent)">MAFIA O'YINI</h2><p>Rollar: 2 Mafiya, 1 Don, 1 Komissar, qolganlari Fuqaro</p></div>`;
+                h += `<div style="text-align:center;padding:30px 0" class="ani d2">
+      <div style="width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,rgba(160,53,255,.15),rgba(120,0,200,.05));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--accent)"><i class="fas fa-skull-crossbones"></i></div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:20px">Mafiyani topib shaharni qutqoring!<br>Yoki mafiya bo'lib fuqarolarni yeng!</p>
+      <button class="btn btn-p" style="width:auto;padding:12px 40px;display:inline-flex;align-items:center;gap:8px" onclick="startGame()"><i class="fas fa-play"></i> O'ynash</button>
+    </div>`;
+                /* Log */
+                if (G.log.length > 0) {
+                    h += '<div class="game-log ani d3">';
+                    G.log.forEach(l => h += `<div class="${l.cls || ''}">${l.t}</div>`);
+                    h += '</div>';
+                }
+                h += '</div>'; c.innerHTML = h; return;
+            }
+
+            /* Rol ochilishi */
+            if (G.phase === 'role_reveal') {
+                h += `<div class="role-reveal ani">
+      <div class="role-icon" style="color:${ri.color}"><i class="fas ${ri.icon}"></i></div>
+      <div class="role-name" style="color:${ri.color}">${ri.name}</div>
+      <div class="role-desc">${ri.desc}</div>
+      ${myRole === 'mafia' || myRole === 'don' ? `<div style="margin-top:10px;font-size:11px;color:var(--red);font-weight:600">Mafiya hamkori: ${G.players.find((p, i) => i !== G.myIndex && (p.role === 'mafia' || p.role === 'don'))?.name || 'Yo\'q'}</div>` : ''}
+    </div>`;
+                h += `<div style="text-align:center;padding:10px 0" class="ani d2"><button class="btn btn-p" style="width:auto;padding:11px 36px" onclick="showRoles()"><i class="fas fa-moon"></i> Tushdi — Boshlaylik</button></div>`;
+                h += '</div>'; c.innerHTML = h; return;
+            }
+
+            /* Fazalar banner */
+            if (G.phase === 'night') {
+                h += `<div class="game-phase night ani"><h2><i class="fas fa-moon"></i> TUN ${G.round}</h2><p>${myRole === 'citizen' ? 'Uxlashing... Erta tong bo\'ladi.' : myRole === 'mafia' ? 'O\'ldirish uchun biron bir fuqaroni tanlang' : myRole === 'don' ? 'Komissorni topish uchongiz biron birini tanlang' : 'Tekshirmoqchi bo\'lgan shaxsni tanlang'}</p></div>`;
+            } else if (G.phase === 'day') {
+                h += `<div class="game-phase day ani"><h2><i class="fas fa-sun"></i> KUNDUZ ${G.round}</h2><p>${G.nightKill >= 0 && G.players[G.nightKill] && !G.players[G.nightKill].alive ? G.players[G.nightKill].name + ' tunda o\'ldirildi!' : 'Hech kim o\'lmadi'}</p></div>`;
+            } else if (G.phase === 'vote') {
+                h += `<div class="game-phase vote ani"><h2><i class="fas fa-gavel"></i> OVOZ BERISH</h2><p>Kimni shahardan haydashni xohlaysiz?</p></div>`;
+            } else if (G.phase === 'result') {
+                const isW = G.winner === 'Mafiya' && (myRole === 'mafia' || myRole === 'don');
+                h += `<div class="game-phase ani" style="background:linear-gradient(135deg,${isW ? 'rgba(255,71,87,.1)' : 'rgba(0,230,118,.1)'},transparent);border-color:${isW ? 'rgba(255,71,87,.2)' : 'rgba(0,230,118,.2)'}"><h2 style="color:${isW ? 'var(--red)' : 'var(--green)'}"><i class="fas ${isW ? 'fa-skull' : 'fa-shield-halved'}"></i> ${G.winner} G'ALABA!</h2><p>${isW ? 'Tabriklaymiz! Siz yutdingiz!' : 'Afsuski, bu gal mafiya yutdi...'}</p></div>`;
+            }
+
+            /* O'yinchilar ro'yxati */
+            h += '<div class="players-grid">';
+            const canSelect = G.phase === 'night' && me.alive && (myRole === 'mafia' || myRole === 'don' || myRole === 'comissar');
+            const canVote = G.phase === 'vote' && me.alive;
+            G.players.forEach((p, i) => {
+                let avClass = 'unknown';
+                if (!p.alive || G.phase === 'result') {
+                    avClass = p.role === 'mafia' || p.role === 'don' ? 'mafia' : p.role === 'comissar' ? 'comissar' : 'citizen';
+                } else if (p.isMe) {
+                    avClass = myRole;
+                } else if (myRole === 'mafia' || myRole === 'don') {
+                    if (p.role === 'mafia' || p.role === 'don') avClass = 'mafia';
+                }
+                const selectable = (canSelect && p.alive && !p.isMe && (myRole === 'mafia' ? p.role !== 'mafia' && p.role !== 'don' : p.role !== (myRole === 'don' ? 'comissar' : '')));
+                const voteable = canVote && p.alive && !p.isMe;
+                const selClass = (G.selectedTarget === i) ? 'voted' : '';
+                const deadClass = p.alive ? '' : 'dead';
+                let click = '';
+                if (selectable) {
+                    click = myRole === 'mafia' ? `onclick="mafiaKill(${i})"` : myRole === 'don' ? `onclick="donCheck(${i})"` : `onclick="commissarCheck(${i})"`;
+                }
+                if (voteable) click = `onclick="castVote(${i})"`;
+
+                let roleText = p.isMe ? ri.name : (!p.alive || G.phase === 'result' ? ROLE_INFO[p.role].name : '???');
+                let voteCount = '';
+                if (G.phase === 'vote' && G.votes[i] > 0) voteCount = `<span style="margin-left:6px;font-size:10px;color:var(--red)">${G.votes[i]} ovoz</span>`;
+
+                h += `<div class="p-card ${avClass !== 'unknown' ? '' : 'selectable'} ${selClass} ${deadClass}" ${click} style="${!selectable && !voteable ? 'cursor:default' : ''}">
+      <div class="av ${avClass}">${p.name[0]}</div>
+      <div class="inf"><div class="nm">${p.name}${p.isMe ? ' <span style="color:var(--accent);font-size:10px">(Siz)</span>' : ''}</div>
+      <div class="rl" style="color:${avClass === 'unknown' ? 'var(--text3)' : (avClass === 'mafia' ? 'var(--red)' : avClass === 'don' ? 'var(--gold)' : avClass === 'comissar' ? 'var(--green)' : 'var(--blue)')}">${roleText}${voteCount}</div></div>
+      <div class="st ${p.alive ? 'alive' : 'dead-st'}">${p.alive ? 'HIRLAR' : 'O\'LDI'}</div>
+    </div>`;
+            });
+            h += '</div>';
+
+            /* Tekshirish natijasi */
+            if (G.checkResult && G.phase === 'night') {
+                const isM = G.checkResult === 'MAFIYA!';
+                h += `<div style="text-align:center;padding:10px;background:${isM ? 'rgba(255,71,87,.08)' : 'rgba(0,230,118,.06)'};border:1px solid ${isM ? 'rgba(255,71,87,.15)' : 'rgba(0,230,118,.1)'};border-radius:11px;margin-top:8px" class="ani">
+      <span style="font-size:13px;font-weight:800;color:${isM ? 'var(--red)' : 'var(--green)'}">${G.checkResult}</span></div>`;
+            }
+
+            /* Log */
+            if (G.log.length > 0) {
+                h += '<div class="game-log ani" style="margin-top:8px">';
+                G.log.forEach(l => h += `<div class="${l.cls || ''}">${l.t}</div>`);
+                h += '</div>';
+            }
+
+            /* Natija tugmasi */
+            if (G.phase === 'result') {
+                h += `<div style="padding-top:8px"><button class="btn btn-p" onclick="G.phase='lobby';G.log=[];renderMafia()"><i class="fas fa-redo"></i> Qayta o'ynash</button></div>`;
+            }
+
+            h += '</div>'; c.innerHTML = h;
+        }
+
+        /* ========== DO'KON ========== */
+        const SHOP = [
+            { name: 'XP BOOSTER X2', desc: '2x tajriba', price: 15000, icon: 'fa-bolt', ic: 'xp', sp: false },
+            { name: 'MAXFIY ISM', desc: 'Ismni yashiring', price: 10000, icon: 'fa-user-secret', ic: 'an', sp: false },
+            { name: 'OMON QOLISH', desc: 'Qo\'shimcha hayot', price: 25000, icon: 'fa-gift', ic: 'sv', sp: false },
+            { name: 'DONATOR BELGI', desc: 'Maxsus nishon', price: 5000, icon: 'fa-star', ic: 'dn', sp: false },
+        ];
+        const SHOP_SP = [
+            { name: 'MAFIA BOSHLIG\'I (SKIN)', desc: 'Eksklyuziv teri', price: 50000, icon: 'fa-hat-cowboy', ic: 'sk', sp: true },
+            { name: 'DETEKTIV TO\'PLAMI', desc: 'Detektiv seti', price: 30000, icon: 'fa-magnifying-glass', ic: 'dt', sp: true },
+        ];
+
+        function renderShop() {
+            const c = document.getElementById('shopC');
+            let h = `<div class="sp-banner ani" onclick="openMo('contactMo')"><i class="fas fa-crown"></i><div><h3>Maxsus Do'kon</h3><p>Eksklyuziv skilar va to'plamlar uchun bog'laning</p></div><i class="fas fa-chevron-right" style="color:var(--gold);opacity:.4;margin-left:auto"></i></div>`;
+            h += `<div class="sec-title ani d1" style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:1.2px;margin-bottom:10px;display:flex;align-items:center;gap:7px"><i class="fas fa-shopping-bag" style="color:var(--accent)"></i>BOZOR</div>`;
+            h += '<div class="shop-grid">';
+            SHOP.forEach((it, i) => {
+                const pf = it.price.toLocaleString('uz-UZ');
+                h += `<div class="s-card ani d${Math.min(i + 2, 6)}">
+      <div class="s-ic ${it.ic}"><i class="fas ${it.icon}"></i></div>
+      <div class="s-nm">${it.name}</div><div class="s-ds">${it.desc}</div>
+      <div class="s-pr"><i class="fas fa-coins" style="font-size:9px"></i> ${pf} uzs</div>
+      <button class="btn-buy n" onclick="openSend('${it.name}',${it.price})">SOTIB OLISH</button>
+    </div>`;
+            });
+            h += '</div>';
+            h += `<div class="sec-title ani d4" style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:1.2px;margin:16px 0 10px;display:flex;align-items:center;gap:7px"><i class="fas fa-crown" style="color:var(--gold)"></i>MAXSUS DO'KON</div>`;
+            h += '<div class="shop-grid">';
+            SHOP_SP.forEach((it, i) => {
+                const pf = it.price.toLocaleString('uz-UZ');
+                h += `<div class="s-card sp ani d${Math.min(i + 4, 6)}">
+      <div class="s-ic ${it.ic}"><i class="fas ${it.icon}"></i></div>
+      <div class="s-nm">${it.name}</div><div class="s-ds">${it.desc}</div>
+      <div class="s-pr"><i class="fas fa-coins" style="font-size:9px"></i> ${pf} uzs</div>
+      <button class="btn-buy sp2" onclick="openMo('contactMo')">SOTIB OLISH</button>
+    </div>`;
+            });
+            h += '</div>';
+            c.innerHTML = h;
+        }
+
+        /* Buyurtma tashlash formasi */
+        function openSend(name, price) {
+            const c = document.getElementById('sendContent');
+            c.innerHTML = `
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;text-align:center">
+      <div style="font-size:14px;font-weight:700;margin-bottom:4px">${name}</div>
+      <div style="font-size:18px;font-weight:900;color:var(--gold)">${price.toLocaleString('uz-UZ')} UZS</div>
+    </div>
+    <div class="fg"><label class="fl">TELEGRAM ID</label><input class="fi" id="ordId" placeholder="Masalan: 8030572845" maxlength="20"></div>
+    <div class="fg"><label class="fl">SONI</label><input class="fi" id="ordQty" type="number" value="1" min="1" max="99"></div>
+    <div class="fg"><label class="fl">QO'SHIMCHA IZOH</label><textarea class="ta" id="ordNote" placeholder="Izoh yozing (ixtiyoriy)..."></textarea></div>
+    <p style="font-size:10px;color:var(--text3);margin-bottom:14px;line-height:1.5">Buyurtma <b style="color:var(--accent)">${CU}</b> ga yuboriladi. Admin tasdiqlagandan so'ng mahsulot beriladi.</p>
+    <button class="btn btn-p" onclick="submitOrder('${name}',${price})"><i class="fas fa-paper-plane"></i> Tashlash</button>
+  `;
+            openMo('sendMo');
+        }
+
+        async function submitOrder(name, price) {
+            const tid = document.getElementById('ordId').value.trim();
+            const qty = parseInt(document.getElementById('ordQty').value) || 1;
+            const note = document.getElementById('ordNote').value.trim();
+            if (!tid) { toast('er', 'Telegram ID ni kiriting!'); return; }
+            if (qty < 1) { toast('er', 'Soni kamida 1 bo\'lishi kerak'); return; }
+            const total = price * qty;
+            /* Buyurtmani saqlash */
+            const order = { id: Date.now(), tid, name, price, qty, total, note, user: myUser.name, username: myUser.username, uid: myUser.id, time: new Date().toLocaleString('uz-UZ'), status: 'pending' };
+            orders.push(order); saveOrders();
+            /* Bot orqali yuborish */
+            const msg = `<b>YANGI BUYURTMA</b>\n\n<b>Mahsulot:</b> ${name}\n<b>Narx:</b> ${price.toLocaleString('uz-UZ')} UZS\n<b>Soni:</b> ${qty}\n<Jami:</b> ${total.toLocaleString('uz-UZ')} UZS\n<b>Telegram ID:</b> <code>${tid}</code>\n<b>Izoh:</b> ${note || 'Yo\'q'}\n<b>Buyurtmachi:</b> ${myUser.name} (${myUser.username})\n<b>Chat ID:</b> ${myUser.id}\n<b>Vaqt:</b> ${order.time}`;
+            try {
+                await fetch(`https://api.telegram.org/bot${BT}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: tid, text: msg, parse_mode: 'HTML' }) });
+            } catch (e) { }
+            clMo('sendMo');
+            toast('ok', 'Buyurtma yuborildi!');
+        }
+
+        /* ========== ADMIN ========== */
+        let adLoggedIn = false;
+        function adLogin() {
+            const p = document.getElementById('adPass').value;
+            if (p === AD_PASS) { adLoggedIn = true; clMo('adminLogin'); document.getElementById('adPass').value = ''; renderAdmin(); openMo('adminPanel'); toast('ok', 'Xush kelibsiz, Admin!'); }
+            else { toast('er', 'Parol noto\'g\'ri!'); }
+        }
+        function renderAdmin() {
+            const c = document.getElementById('adContent');
+            const pending = orders.filter(o => o.status === 'pending');
+            const done = orders.filter(o => o.status === 'done');
+            let h = `<div class="ad-stat ani">
+    <div class="ad-st"><div class="v">${orders.length}</div><div class="l">JAMI</div></div>
+    <div class="ad-st"><div class="v" style="color:var(--orange)">${pending.length}</div><div class="l">KUTAYOTGAN</div></div>
+    <div class="ad-st"><div class="v" style="color:var(--green)">${done.length}</div><div class="l">BAJARILGAN</div></div>
+    <div class="ad-st"><div class="v" style="color:var(--gold)">${orders.reduce((s, o) => s + o.total, 0).toLocaleString('uz-UZ')}</div><div class="l">JAMI SUMMA</div></div>
+  </div>`;
+            if (orders.length === 0) { h += `<div style="text-align:center;padding:30px;color:var(--text3)"><i class="fas fa-inbox" style="font-size:36px;margin-bottom:10px;display:block"></i>Hali buyurtmalar yo'q</div>`; }
+            else {
+                h += '<div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:1px;margin-bottom:8px">BUYURTMALAR</div>';
+                [...orders].reverse().forEach(o => {
+                    const stColor = o.status === 'pending' ? 'var(--orange)' : 'var(--green)';
+                    const stText = o.status === 'pending' ? 'KUTAYOTGAN' : 'BAJARILGAN';
+                    h += `<div class="ad-order ani">
+        <div class="od-h"><span class="od-id">#${o.id}</span><span style="font-size:10px;font-weight:700;color:${stColor}">${stText}</span></div>
+        <div class="od-name">${o.user} (${o.username})</div>
+        <div class="od-item">${o.name} x${o.qty} — <b style="color:var(--gold)">${o.total.toLocaleString('uz-UZ')} UZS</b></div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:6px">ID: <code>${o.tid}</code> | ${o.time}${o.note ? ' | Izoh: ' + o.note : ''}</div>
+        ${o.status === 'pending' ? `<div class="od-acts">
+          <button class="btn btn-sm btn-p" style="background:linear-gradient(135deg,var(--green),#00c853);width:auto" onclick="doneOrder(${o.id})"><i class="fas fa-check"></i> Tasdiqlash</button>
+          <button class="btn btn-sm btn-d" style="width:auto" onclick="delOrder(${o.id})"><i class="fas fa-trash"></i></button>
+        </div>`: ''}
+      </div>`;
+                });
+            }
+            h += `<div style="margin-top:16px"><button class="btn btn-o" onclick="adLoggedIn=false;clMo('adminPanel');toast('inf','Chiqdingiz')"><i class="fas fa-sign-out-alt"></i> Chiqish</button></div>`;
+            c.innerHTML = h;
+        }
+        function doneOrder(id) { const o = orders.find(x => x.id === id); if (o) { o.status = 'done'; saveOrders(); renderAdmin(); toast('ok', 'Tasdiqlandi!'); } }
+        function delOrder(id) { orders = orders.filter(x => x.id !== id); saveOrders(); renderAdmin(); toast('inf', 'O\'chirildi'); }
+
+        /* ========== YORDAMCHILAR ========== */
+        function goPage(p, el) {
+            document.querySelectorAll('.pg').forEach(x => x.classList.remove('on'));
+            document.querySelectorAll('.nav-i').forEach(x => x.classList.remove('on'));
+            document.getElementById(p === 'mafia' ? 'pgMafia' : 'pgShop').classList.add('on');
+            if (el) el.classList.add('on');
+            if (p === 'shop') renderShop();
+            if (p === 'mafia') renderMafia();
+        }
+        function openMo(id) { document.getElementById(id).classList.add('sh'); }
+        function clMo(id) { document.getElementById(id).classList.remove('sh'); }
+        document.querySelectorAll('.mo').forEach(m => { m.addEventListener('click', function (e) { if (e.target === this) this.classList.remove('sh'); }); });
+        function cpUser() { navigator.clipboard.writeText(CU).then(() => toast('ok', 'Nusxalandi!')).catch(() => toast('inf', CU)); }
+        function openTG() { window.open('https://t.me/' + CU.replace('@', ''), '_blank'); }
+        function toast(t, s) { const el = document.getElementById('toast'); const ic = t === 'ok' ? 'fa-check-circle' : t === 'er' ? 'fa-exclamation-circle' : 'fa-info-circle'; el.className = 'toast ' + t; el.querySelector('i').className = 'fas ' + ic; document.getElementById('toastT').textContent = s; el.classList.add('sh'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('sh'), 2500); }
+
+        /* Zarrachalar */
+        function mkPtc() { const c = document.getElementById('ptc'); for (let i = 0; i < 15; i++) { const p = document.createElement('div'); p.className = 'pt'; p.style.left = Math.random() * 100 + '%'; p.style.animationDuration = (10 + Math.random() * 14) + 's'; p.style.animationDelay = Math.random() * 12 + 's'; p.style.width = p.style.height = (1 + Math.random() * 1.5) + 'px'; c.appendChild(p); } }
+
+        /* INIT */
+        document.addEventListener('DOMContentLoaded', () => {
+            mkPtc();
+            renderMafia();
+            /* TG status */
+            try { if (window.Telegram && window.Telegram.WebApp) { document.getElementById('sTxt').textContent = 'ONLINE'; document.getElementById('sBadge').className = 's-badge s-on'; } else { document.getElementById('sTxt').textContent = 'OFFLINE'; document.getElementById('sBadge').className = 's-badge s-off'; } } catch (e) { }
+        });
+    </script>
+</body>
+
+</html>
